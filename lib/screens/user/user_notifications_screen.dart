@@ -52,11 +52,13 @@ class _UserNotificationsScreenState extends State<UserNotificationsScreen> {
                   children: [
                     ChoiceChip(
                       label: const Text('Semua'),
+                      visualDensity: VisualDensity.compact,
                       selected: prov.isReadFilter == null,
                       onSelected: (_) => prov.setFilter(null),
                     ),
                     ChoiceChip(
                       label: const Text('Belum Dibaca'),
+                      visualDensity: VisualDensity.compact,
                       selected: prov.isReadFilter == 0,
                       onSelected: (_) => prov.setFilter(0),
                     ),

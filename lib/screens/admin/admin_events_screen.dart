@@ -114,22 +114,21 @@ class _AdminEventsScreenState extends State<AdminEventsScreen> {
               ),
             ),
           ),
-          SizedBox(
-            height: 44,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              children: [
-                _statusChip(prov, label: 'Semua', value: null),
-                const SizedBox(width: 8),
-                _statusChip(prov, label: 'Dibuka', value: 'open'),
-                const SizedBox(width: 8),
-                _statusChip(prov, label: 'Draf', value: 'draft'),
-                const SizedBox(width: 8),
-                _statusChip(prov, label: 'Ditutup', value: 'closed'),
-                const SizedBox(width: 8),
-                _statusChip(prov, label: 'Selesai', value: 'finished'),
-              ],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  _statusChip(prov, label: 'Semua', value: null),
+                  _statusChip(prov, label: 'Dibuka', value: 'open'),
+                  _statusChip(prov, label: 'Draf', value: 'draft'),
+                  _statusChip(prov, label: 'Ditutup', value: 'closed'),
+                  _statusChip(prov, label: 'Selesai', value: 'finished'),
+                ],
+              ),
             ),
           ),
           Expanded(child: _buildBody(prov)),
@@ -145,6 +144,7 @@ class _AdminEventsScreenState extends State<AdminEventsScreen> {
   }) {
     return ChoiceChip(
       label: Text(label),
+      visualDensity: VisualDensity.compact,
       selected: prov.status == value,
       onSelected: (_) => prov.setFilters(status: value, clearStatus: value == null),
     );

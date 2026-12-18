@@ -3,7 +3,7 @@ class ApiConfig {
   ApiConfig._();
 
   /// Host server Laravel untuk emulator Android (10.0.2.2 mengarah ke localhost host).
-  static const String hostUrl = 'http://127.0.0.1:8000';
+  static const String hostUrl = 'http://192.168.0.104:8000';
 
   /// Base URL seluruh endpoint REST API.
   static const String baseUrl = '$hostUrl/api';

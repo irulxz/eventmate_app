@@ -199,84 +199,138 @@ class _ProfileScreenState extends State<ProfileScreen> {
         if (mounted) _syncFields();
       },
       child: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(12),
         children: [
           Card(
             child: Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(12),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Stack(
-                    alignment: Alignment.bottomRight,
+                  Row(
                     children: [
-                      UserAvatar(
-                        name: user.name,
-                        avatarPath: user.avatar,
-                        localFilePath: _selectedAvatarPath,
-                        radius: 44,
-                      ),
-                      CircleAvatar(
-                        radius: 16,
-                        backgroundColor: Theme.of(context).colorScheme.primary,
-                        child: IconButton(
-                          padding: EdgeInsets.zero,
-                          icon: const Icon(
-                            Icons.camera_alt,
-                            size: 16,
-                            color: Colors.white,
+                      Stack(
+                        alignment: Alignment.bottomRight,
+                        children: [
+                          UserAvatar(
+                            name: user.name,
+                            avatarPath: user.avatar,
+                            localFilePath: _selectedAvatarPath,
+                            radius: 34,
                           ),
-                          onPressed: _pickAvatar,
+                          CircleAvatar(
+                            radius: 14,
+                            backgroundColor:
+                                Theme.of(context).colorScheme.primary,
+                            child: IconButton(
+                              padding: EdgeInsets.zero,
+                              icon: const Icon(
+                                Icons.camera_alt,
+                                size: 14,
+                                color: Colors.white,
+                              ),
+                              onPressed: _pickAvatar,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              user.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              user.email,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 13,
+                                color: Color(0xFF64748B),
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 4,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 3,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFFF1F5F9),
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Text(
+                                    user.isAdmin ? 'Administrator' : 'Peserta',
+                                    style: const TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w600,
+                                      color: Color(0xFF334155),
+                                    ),
+                                  ),
+                                ),
+                                if (_selectedAvatarPath != null)
+                                  InkWell(
+                                    onTap: profileProv.isLoading
+                                        ? null
+                                        : () => setState(
+                                            () => _selectedAvatarPath = null,
+                                          ),
+                                    child: const Text(
+                                      'Batalkan foto',
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: Color(0xFF1D4ED8),
+                                      ),
+                                    ),
+                                  )
+                                else if (user.avatar != null &&
+                                    user.avatar!.trim().isNotEmpty)
+                                  InkWell(
+                                    onTap: profileProv.isLoading
+                                        ? null
+                                        : _confirmDeleteAvatar,
+                                    child: const Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(
+                                          Icons.delete_outline,
+                                          size: 15,
+                                          color: Color(0xFFDC2626),
+                                        ),
+                                        SizedBox(width: 3),
+                                        Text(
+                                          'Hapus Foto',
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w600,
+                                            color: Color(0xFFDC2626),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ],
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 12),
-                  Text(
-                    user.name,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    user.email,
-                    style: const TextStyle(color: Color(0xFF64748B)),
-                  ),
-                  const SizedBox(height: 6),
-                  Chip(
-                    label: Text(
-                      user.isAdmin ? 'Administrator' : 'Peserta',
-                      style: const TextStyle(fontSize: 12),
-                    ),
-                    visualDensity: VisualDensity.compact,
-                  ),
-                  if (_selectedAvatarPath != null) ...[
-                    const SizedBox(height: 6),
-                    TextButton.icon(
-                      onPressed: profileProv.isLoading
-                          ? null
-                          : () => setState(() => _selectedAvatarPath = null),
-                      icon: const Icon(Icons.close, size: 18),
-                      label: const Text('Batalkan Pilihan Foto'),
-                    ),
-                  ] else if (user.avatar != null &&
-                      user.avatar!.trim().isNotEmpty) ...[
-                    const SizedBox(height: 6),
-                    TextButton.icon(
-                      onPressed:
-                          profileProv.isLoading ? null : _confirmDeleteAvatar,
-                      icon: const Icon(
-                        Icons.delete_outline,
-                        size: 18,
-                        color: Color(0xFFDC2626),
-                      ),
-                      label: const Text(
-                        'Hapus Foto Profil',
-                        style: TextStyle(color: Color(0xFFDC2626)),
-                      ),
-                    ),
-                  ],
                   if (profileProv.fieldError('avatar') != null) ...[
                     const SizedBox(height: 6),
                     Text(
@@ -291,10 +345,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 10),
           Card(
             child: Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(14),
               child: Form(
                 key: _formKey,
                 child: Column(
@@ -303,43 +357,55 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     const Text(
                       'Ubah Profil',
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: 15,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 10),
                     TextFormField(
                       controller: _nameController,
                       decoration: InputDecoration(
+                        isDense: true,
                         labelText: 'Nama Lengkap *',
                         errorText: profileProv.fieldError('name'),
                       ),
                       validator: (val) =>
                           FormValidators.requiredField(val, 'Nama lengkap'),
                     ),
-                    const SizedBox(height: 12),
-                    TextFormField(
-                      controller: _nimController,
-                      decoration: InputDecoration(
-                        labelText: 'NIM',
-                        errorText: profileProv.fieldError('nim'),
-                      ),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextFormField(
+                            controller: _nimController,
+                            decoration: InputDecoration(
+                              isDense: true,
+                              labelText: 'NIM',
+                              errorText: profileProv.fieldError('nim'),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: TextFormField(
+                            controller: _phoneController,
+                            keyboardType: TextInputType.phone,
+                            decoration: InputDecoration(
+                              isDense: true,
+                              labelText: 'Nomor HP',
+                              errorText: profileProv.fieldError('phone'),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 12),
-                    TextFormField(
-                      controller: _phoneController,
-                      keyboardType: TextInputType.phone,
-                      decoration: InputDecoration(
-                        labelText: 'Nomor HP / WhatsApp',
-                        errorText: profileProv.fieldError('phone'),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 10),
                     TextFormField(
                       controller: _passwordController,
                       obscureText: _obscurePassword,
                       decoration: InputDecoration(
-                        labelText: 'Password Baru (kosongkan jika tidak diubah)',
+                        isDense: true,
+                        labelText: 'Password Baru (opsional)',
                         errorText: profileProv.fieldError('password'),
                         suffixIcon: IconButton(
                           icon: Icon(
@@ -357,9 +423,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       validator: (val) =>
                           FormValidators.password(val, required: false),
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 12),
                     ElevatedButton(
                       onPressed: profileProv.isLoading ? null : _saveProfile,
+                      style: ElevatedButton.styleFrom(
+                        minimumSize: const Size(double.infinity, 44),
+                      ),
                       child: profileProv.isLoading
                           ? const SizedBox(
                               height: 20,
@@ -376,7 +445,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 10),
           OutlinedButton.icon(
             onPressed: _confirmLogout,
             icon: const Icon(Icons.logout, color: Color(0xFFDC2626)),
@@ -385,6 +454,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               style: TextStyle(color: Color(0xFFDC2626)),
             ),
             style: OutlinedButton.styleFrom(
+              minimumSize: const Size(double.infinity, 44),
               side: const BorderSide(color: Color(0xFFDC2626)),
             ),
           ),

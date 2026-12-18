@@ -105,22 +105,21 @@ class _AdminTransactionsScreenState extends State<AdminTransactionsScreen> {
             ),
           ),
         const SizedBox(height: 8),
-        SizedBox(
-          height: 44,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            children: [
-              _statusChip(prov, label: 'Semua', value: null),
-              const SizedBox(width: 8),
-              _statusChip(prov, label: 'Menunggu', value: 'pending'),
-              const SizedBox(width: 8),
-              _statusChip(prov, label: 'Disetujui', value: 'approved'),
-              const SizedBox(width: 8),
-              _statusChip(prov, label: 'Ditolak', value: 'rejected'),
-              const SizedBox(width: 8),
-              _statusChip(prov, label: 'Dibatalkan', value: 'cancelled'),
-            ],
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                _statusChip(prov, label: 'Semua', value: null),
+                _statusChip(prov, label: 'Menunggu', value: 'pending'),
+                _statusChip(prov, label: 'Disetujui', value: 'approved'),
+                _statusChip(prov, label: 'Ditolak', value: 'rejected'),
+                _statusChip(prov, label: 'Dibatalkan', value: 'cancelled'),
+              ],
+            ),
           ),
         ),
         Expanded(child: _buildBody(prov)),
@@ -135,6 +134,7 @@ class _AdminTransactionsScreenState extends State<AdminTransactionsScreen> {
   }) {
     return ChoiceChip(
       label: Text(label),
+      visualDensity: VisualDensity.compact,
       selected: prov.statusFilter == value,
       onSelected: (_) =>
           prov.setFilters(status: value, clearStatus: value == null),

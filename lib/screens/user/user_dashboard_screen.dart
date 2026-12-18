@@ -97,25 +97,21 @@ class _UserDashboardScreenState extends State<UserDashboardScreen> {
               style: TextStyle(color: Color(0xFF64748B)),
             )
           else
-            SizedBox(
-              height: 42,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                itemCount: dash.categories.length,
-                separatorBuilder: (_, _) => const SizedBox(width: 8),
-                itemBuilder: (context, index) {
-                  final cat = dash.categories[index];
-                  return ActionChip(
-                    label: Text('${cat.name} (${cat.itemsCount ?? 0})'),
-                    onPressed: () {
-                      context
-                          .read<ItemProvider>()
-                          .applyFilters(categoryId: cat.id);
-                      widget.onSwitchTab(1);
-                    },
-                  );
-                },
-              ),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: dash.categories.map((cat) {
+                return ActionChip(
+                  label: Text('${cat.name} (${cat.itemsCount ?? 0})'),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () {
+                    context
+                        .read<ItemProvider>()
+                        .applyFilters(categoryId: cat.id);
+                    widget.onSwitchTab(1);
+                  },
+                );
+              }).toList(),
             ),
           const SizedBox(height: 20),
           Row(
